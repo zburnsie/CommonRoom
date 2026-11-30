@@ -39,12 +39,13 @@ A clickable low-fidelity prototype of the roommate happy path: onboarding, share
 - **Reset**: clear everything and start from the homepage.
 - **Feature flags**: turn unfinished features on or off in this browser (see below).
 
-**Feature flags.** Flags live in `src/lib/flags.ts`. Each one is off unless its `VITE_FLAG_<NAME>` env var is `true` (for example `VITE_FLAG_HOME_VIEWS=true npm run dev`, or set it in Vercel), and the checkbox in the prototype bar overrides that in your browser. The demo room ignores the Personal / shared checkbox and only follows its env var; the Money checkbox applies everywhere, demo room included. Deployed builds also read `.env.production`, which currently turns on `VITE_FLAG_HOME_VIEWS`; delete that line to deploy the original home again.
+**Feature flags.** Flags live in `src/lib/flags.ts`. Each one is off unless its `VITE_FLAG_<NAME>` env var is `true` (for example `VITE_FLAG_HOME_VIEWS=true npm run dev`, or set it in Vercel), and the checkbox in the prototype bar overrides that in your browser. The demo room ignores the Personal / shared checkbox and only follows its env var. Deployed builds also read `.env.production`, which currently turns on `VITE_FLAG_HOME_VIEWS`; delete that line to deploy the original home again.
 
 | Flag | Env var | What it does |
 | --- | --- | --- |
 | Personal / shared home | `VITE_FLAG_HOME_VIEWS` | Adds a Personal / Shared toggle to the room home. Personal shows your chores and IOUs; Shared shows upcoming chores around the room and room activity. Each view is customized on its own. |
-| Money / IOUs | `VITE_FLAG_MONEY` | Off by default. Shows the Money page, the money home widget, IOU activity and inbox items. When off, all of that is hidden and `/money/*` redirects to `/room`. No money code is removed. |
+
+**IOUs are a room setting.** Money and IOUs are off for every room (the demo room included) until a roommate turns on **Use IOUs** under Settings → Features. The choice is saved on the room, so it applies to everyone in it and stays until someone changes it. While it's off, the Money page, the money home widget, and IOU activity and updates are hidden, and `/money/*` redirects to `/room`.
 
 Sign-in is simulated: passwords aren't checked or saved, and "Continue with your school account" just asks for a `.edu` email.
 
@@ -74,13 +75,13 @@ Sign-in is simulated: passwords aren't checked or saved, and "Continue with your
 | 16 | Assign roommate and rotation, from the area's roommates (assignee is notified) | `/chores/:choreId/assign` |
 | 17 | Chore detail: mark complete, rotation, done so far | `/chores/:choreId` |
 | 18 | Chore done: room sees it, next person in rotation | `/chores/:choreId/done` |
-| | **3. Money and IOUs** (behind the `money` flag; redirect to `/room` when it's off) | |
+| | **3. Money and IOUs** (only when the room has **Use IOUs** on in Settings; redirect to `/room` when it's off) | |
 | 19 | Balances: who owes whom | `/money` |
 | 20 | Log an IOU ($ or "a dinner") | `/money/new` |
 | 21 | IOU detail: roommate confirms, declines, or suggests a different amount | `/money/ious/:iouId` |
 | 22 | Settle up: both mark as paid | `/money/settle/:userId` |
 | | **Other** | |
-| 23 | Profile and room settings | `/settings` |
+| 23 | Profile and room settings, including turning IOUs on or off for the room | `/settings` |
 
 `/inbox` used to be its own page; it now redirects to `/room`, where unread items show as Updates.
 

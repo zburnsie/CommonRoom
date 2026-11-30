@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Avatar } from '../../components/Avatar'
 import { Button, ButtonLink } from '../../components/Button'
 import { Card, Section } from '../../components/Card'
-import { Field, TextInput } from '../../components/fields'
+import { ChoiceRow, Field, TextInput } from '../../components/fields'
 import { Flash, PageHeader } from '../../components/PageHeader'
 import { ProfileForm } from '../../components/ProfileForm'
 import { useApp } from '../../data/store'
@@ -139,6 +139,22 @@ export function SettingsPage() {
         </Card>
       </Section>
 
+      <Section title="Features">
+        <ChoiceRow
+          type="checkbox"
+          checked={room!.iousEnabled ?? false}
+          onChange={(e) => {
+            const on = e.target.checked
+            updateRoom({ iousEnabled: on })
+            navigate('/settings', { replace: true, state: { flash: on ? 'IOUs turned on for everyone in the room.' : 'IOUs turned off for everyone in the room.' } })
+          }}
+        >
+          <span className="text-label">Use IOUs</span>
+          <span className="text-body text-ink-muted">
+            Track who owes whom with the Money page, balances and IOU updates. This applies to everyone in {room!.name}, and stays as you set it until someone changes it.
+          </span>
+        </ChoiceRow>
+      </Section>
     </>
   )
 }

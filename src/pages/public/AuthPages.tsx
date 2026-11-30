@@ -6,7 +6,7 @@ import { ErrorText, Field, TextInput } from '../../components/fields'
 import { SetupSteps } from '../../components/SetupSteps'
 import { SkipToDemo } from '../../components/SkipToDemo'
 import { useApp } from '../../data/store'
-import { useFlag } from '../../lib/flags'
+import { useIousEnabled } from '../../lib/ious'
 
 /** Simulated single sign-on: asks for a school email instead of redirecting to a real provider. */
 function SchoolLogin({ onSubmit }: { onSubmit: (email: string) => void }) {
@@ -104,7 +104,7 @@ export function SignUpPage() {
 export function LogInPage() {
   const { logIn, signUp, state } = useApp()
   const navigate = useNavigate()
-  const moneyOn = useFlag('money')
+  const moneyOn = useIousEnabled()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')

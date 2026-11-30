@@ -37,6 +37,8 @@ export type Room = {
   /** Invite code roommates type in, e.g. "KTX-482". */
   code: string
   memberIds: UserId[]
+  /** Whether the room uses IOUs (the Money page, balances and IOU updates). Any roommate can change it. Missing means off. */
+  iousEnabled?: boolean
 }
 
 export type Repeat = 'none' | 'daily' | 'weekly' | 'biweekly' | 'monthly'
