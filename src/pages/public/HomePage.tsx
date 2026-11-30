@@ -3,7 +3,7 @@ import { Button, ButtonLink } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { useHomePath } from '../../components/guards'
 import { useApp } from '../../data/store'
-import { useFlag } from '../../lib/flags'
+import { useIousEnabled } from '../../lib/ious'
 
 const steps = [
   {
@@ -25,7 +25,7 @@ export function HomePage() {
   const { me, loadDemo } = useApp()
   const home = useHomePath()
   const navigate = useNavigate()
-  const moneyOn = useFlag('money')
+  const moneyOn = useIousEnabled()
 
   return (
     <>

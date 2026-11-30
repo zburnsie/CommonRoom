@@ -18,6 +18,7 @@ import type { Chore, HomeLayout, HomeView, HomeWidget } from '../../data/types'
 import { moneyBalance } from '../../lib/balances'
 import { daysUntil, firstName, formatDate, formatMoney } from '../../lib/format'
 import { isFlagOnForProject, useFlag } from '../../lib/flags'
+import { useIousEnabled } from '../../lib/ious'
 import { privateDaysLeft } from '../../lib/chores'
 import { allWidgets, defaultHomeLayout, featureWidget, homeViews, homeWidgets, moveWidget, normalizeHomeLayout, toggleWidget } from '../../lib/home'
 
@@ -300,8 +301,8 @@ export function RoomHomePage() {
   const flagOn = useFlag('homeViews')
   const viewsOn = room?.id === demoRoomId ? isFlagOnForProject('homeViews') : flagOn
   const view = viewsOn ? (me!.homeView ?? 'personal') : null
-  // Without the money flag, the money widget is left out of every view and layout.
-  const moneyOn = useFlag('money')
+  // While the room has IOUs off, the money widget is left out of every view and layout.
+  const moneyOn = useIousEnabled()
   const widgets = (view ? homeViews[view].widgets : allWidgets).filter((w) => moneyOn || w !== 'money')
   const defaultLayout = view ? homeViews[view].defaultLayout : defaultHomeLayout
   const layout = normalizeHomeLayout(view ? me!.homeViews?.[view] : me!.home, widgets, defaultLayout)

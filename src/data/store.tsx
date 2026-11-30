@@ -61,7 +61,7 @@ type AppContextValue = {
 
   // Room
   createRoom: (name: string) => void
-  updateRoom: (patch: Partial<Pick<Room, 'name'>>) => void
+  updateRoom: (patch: Partial<Pick<Room, 'name' | 'iousEnabled'>>) => void
   joinRoom: (code: string) => boolean
   simulateRoommateJoining: () => string | null
 

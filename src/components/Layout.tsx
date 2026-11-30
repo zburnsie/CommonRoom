@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useApp } from '../data/store'
-import { useFlag } from '../lib/flags'
+import { useIousEnabled } from '../lib/ious'
 import { useUnreadUpdates } from '../lib/updates'
 import { Avatar } from './Avatar'
 import { buttonClass } from './Button'
@@ -90,7 +90,7 @@ export function OnboardingLayout() {
 
 export function AppLayout() {
   const { me, room } = useApp()
-  const moneyOn = useFlag('money')
+  const moneyOn = useIousEnabled()
   // Unread updates live at the top of the room home, so Home carries the count.
   const unread = useUnreadUpdates().length
   const links = [
