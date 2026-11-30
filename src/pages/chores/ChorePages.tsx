@@ -96,16 +96,21 @@ function AssignedToYou() {
   )
 }
 
-/** The top of both chores tabs: what's assigned to you, then the tab switcher and a way to add an area. */
+/** The top of both chores tabs: a way to add a chore, what's assigned to you, then the tab switcher and a way to add an area. */
 function ChoresTop({ children }: { children?: ReactNode }) {
   return (
     <>
-      <PageHeader title="Chores">{children}</PageHeader>
+      <PageHeader
+        title="Chores"
+        action={<ButtonLink to="/chores/new">Add chore</ButtonLink>}
+      >
+        {children}
+      </PageHeader>
       <Toast />
       <AssignedToYou />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <ChoresTabs />
-        <ButtonLink to="/chores/lists/new" variant="primary">New Area</ButtonLink>
+        <ButtonLink to="/chores/lists/new" variant="secondary">New Area</ButtonLink>
       </div>
     </>
   )
@@ -568,15 +573,20 @@ export function ChoreListPage() {
   )
 }
 
+/** Adds a chore to an area. Reached from an area (its id in the URL) or from the Chores page, where you pick the area. */
 export function AddChorePage() {
-  const { listId = '' } = useParams()
-  const { state, addChore } = useApp()
+  const { listId } = useParams()
+  const { addChore } = useApp()
   const navigate = useNavigate()
-  const list = state.choreLists.find((l) => l.id === listId)
+  const lists = useRoomLists()
+  const [pickedId, setPickedId] = useState(lists[0]?.id ?? '')
+  const list = lists.find((l) => l.id === (listId ?? pickedId))
   const [title, setTitle] = useState('')
   const [dueDate, setDueDate] = useState(todayIso())
   const [repeat, setRepeat] = useState<Repeat>('none')
   const [notes, setNotes] = useState('')
+  // Chores live in an area, so with none yet, start by making one.
+  if (!listId && lists.length === 0) return <Navigate to="/chores/lists/new" replace />
   if (!list) return <Navigate to="/chores" replace />
 
   const handleSubmit = (e: FormEvent) => {
@@ -588,11 +598,24 @@ export function AddChorePage() {
 
   return (
     <>
-      <PageHeader eyebrow={list.name} title="Add a chore" back={{ to: `/chores/lists/${list.id}`, label: list.name }}>
+      <PageHeader
+        eyebrow={listId ? list.name : undefined}
+        title="Add a chore"
+        back={listId ? { to: `/chores/lists/${list.id}`, label: list.name } : { to: '/chores', label: 'Chores' }}
+      >
         Next, you’ll pick who’s doing it.
       </PageHeader>
       <Card>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          {!listId && (
+            <Field label="Area">
+              <Select value={list.id} onChange={(e) => setPickedId(e.target.value)}>
+                {lists.map((l) => (
+                  <option key={l.id} value={l.id}>{l.name}</option>
+                ))}
+              </Select>
+            </Field>
+          )}
           <Field label="Chore">
             <TextInput autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Take out the trash" />
           </Field>
