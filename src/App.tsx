@@ -56,6 +56,7 @@ export default function App() {
           <Route path="room/invite" element={<InviteRoommatesPage inApp />} />
           <Route path="chores" element={<ChoresIndexPage />} />
           <Route path="chores/overview" element={<ChoresOverviewPage />} />
+          <Route path="chores/new" element={<AddChorePage />} />
           <Route path="chores/lists/new" element={<CreateChoreListPage />} />
           <Route path="chores/lists/:listId" element={<ChoreListPage />} />
           <Route path="chores/lists/:listId/edit" element={<EditChoreListPage />} />
